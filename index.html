@@ -2,42 +2,120 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090b0e">
-  <meta name="mobile-web-app-capable" content="yes">
-  <title>FootPRO V0.1.6</title>
-  <link rel="stylesheet" href="style.css?v=016">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <title>Manager Commander</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">FP</span><span>Foot<span class="silver">PRO</span><small>MANAGER SIMULATOR · V0.1</small></span></div>
-      <div class="top-meta"><span id="seasonLabel">TEMPORADA 2026/27</span><span id="weekLabel">PRÉ-TEMPORADA</span><span class="online-dot">● OFFLINE</span></div>
-    </header>
-    <main id="screen">
-      <div class="welcome">
-        <section class="hero">
-          <div class="eyebrow">GLOBAL FOOTBALL MANAGEMENT SIMULATOR</div>
-          <h1>FOOT<span class="silver">PRO</span></h1>
-          <p>Construa sua trajetória. Assuma um clube, monte seu projeto esportivo e escreva a história do futebol.</p>
-          <div class="hero-actions">
-            <button class="btn primary" type="button" id="newBtn">NOVA CARREIRA</button>
-            <button class="btn" type="button" id="loadBtn">CARREGAR CARREIRA</button>
-            <button class="btn" type="button" id="dbBtn">EDITOR DE BANCO DE DADOS</button>
-            <button class="btn" type="button" id="settingsBtn">CONFIGURAÇÕES</button>
-            <button class="btn danger" type="button" id="exitBtn">SAIR</button>
-          </div>
-          <span class="tag">BUILD 0.1.5 · MOBILE</span>
-        </section>
-        <div class="grid">
-          <section class="card span-6"><h3>UNIVERSO DO FUTEBOL</h3><p class="muted">Clubes, ligas, calendário, elenco, transferências e partidas.</p></section>
-          <section class="card span-6"><h3>CARREIRA DE TREINADOR</h3><p class="muted">Assuma o comando, defina sua filosofia e construa sua reputação.</p></section>
-        </div>
+  <header class="topbar">
+    <div class="brand-mark">MC</div>
+    <div class="brand-copy"><strong>MANAGER COMMANDER</strong><small>BRASILEIRÃO • EDIÇÃO 2026</small></div>
+    <button id="save-indicator" class="save-pill" aria-label="Estado do salvamento">● Salvo</button>
+  </header>
+
+  <main id="app">
+    <section id="start-screen" class="start-screen">
+      <div class="hero">
+        <p class="eyebrow">SUA CARREIRA COMEÇA AQUI</p>
+        <h1>Comande o<br><span>seu destino.</span></h1>
+        <p class="muted">Assuma qualquer clube da Série A do Brasileirão e construa sua história como treinador.</p>
       </div>
-    </main>
-    <div id="toast" role="status"></div>
-    <div id="modalRoot"></div>
-  </div>
-  <script src="app.js?v=016" onerror="document.getElementById('screen').innerHTML='<section class=\'card\'><h2>Falha ao carregar o jogo</h2><p>O arquivo app.js não foi encontrado. Envie index.html, app.js e style.css juntos para a raiz do repositório.</p></section>'"></script>
+      <div class="setup-card">
+        <label for="coach-name">Nome do treinador</label>
+        <input id="coach-name" maxlength="28" placeholder="Ex.: Kauã Gabriel" value="">
+        <label for="club-select">Escolha seu clube</label>
+        <select id="club-select"></select>
+        <button id="start-career" class="primary-btn">COMEÇAR CARREIRA <span>→</span></button>
+        <p class="tiny muted">Os clubes são os participantes reais da Série A 2026. Os elencos iniciais desta versão são demonstrativos e podem ser editados.</p>
+        <button id="continue-career" class="text-btn hidden">Continuar carreira salva</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <div class="club-banner">
+        <div class="club-crest" id="club-crest">MC</div>
+        <div class="club-heading"><small id="season-label">TEMPORADA 2026</small><h2 id="club-name">Clube</h2><p id="coach-label">Treinador</p></div>
+        <div class="round-box"><small>RODADA</small><strong id="round-number">1/38</strong></div>
+      </div>
+
+      <nav class="tabs" aria-label="Menu do jogo">
+        <button class="tab active" data-tab="overview">Início</button>
+        <button class="tab" data-tab="squad">Elenco</button>
+        <button class="tab" data-tab="tactics">Tática</button>
+        <button class="tab" data-tab="market">Mercado</button>
+        <button class="tab" data-tab="league">Tabela</button>
+        <button class="tab" data-tab="calendar">Calendário</button>
+      </nav>
+
+      <section id="tab-overview" class="tab-panel">
+        <div class="section-title"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>Painel geral</h2></div><span class="status-chip">CARREIRA ATIVA</span></div>
+        <div class="stat-grid">
+          <article class="stat-card"><small>POSIÇÃO</small><strong id="position-stat">—</strong><span>no Brasileirão</span></article>
+          <article class="stat-card"><small>PONTOS</small><strong id="points-stat">0</strong><span>na temporada</span></article>
+          <article class="stat-card"><small>VITÓRIAS</small><strong id="wins-stat">0</strong><span>em partidas</span></article>
+        </div>
+        <div class="panel next-match">
+          <div><p class="eyebrow">PRÓXIMO COMPROMISSO</p><h3 id="next-opponent">Aguardando partida</h3><p id="next-match-meta" class="muted">Brasileirão Série A</p></div>
+          <div class="match-ball">⚽</div>
+          <button id="play-match" class="primary-btn">SIMULAR PARTIDA <span>→</span></button>
+        </div>
+        <div class="panel"><div class="panel-head"><h3>Últimas notícias</h3><span class="muted tiny">CENTRAL MC</span></div><div id="news-list" class="news-list"><p class="muted">Sua carreira está pronta para começar.</p></div></div>
+        <div class="disclaimer">BASE DE DADOS: clubes reais da Série A 2026. Atletas demonstrativos são fictícios e estão identificados como tal. Atualize os elencos com dados verificados.</div>
+      </section>
+
+      <section id="tab-squad" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">GESTÃO DE ATLETAS</p><h2>Meu elenco</h2></div><button id="add-player-open" class="small-btn">+ Jogador</button></div>
+        <div class="panel"><div class="panel-head"><h3>Plantel principal</h3><span id="squad-count" class="muted tiny">0 atletas</span></div><div id="squad-list" class="player-list"></div></div>
+        <div id="player-form" class="panel hidden">
+          <h3>Cadastrar jogador</h3>
+          <div class="form-grid">
+            <label>Nome<input id="new-player-name" placeholder="Nome do atleta" maxlength="32"></label>
+            <label>Posição<select id="new-player-position"><option>GOL</option><option>ZAG</option><option>LAT</option><option>VOL</option><option>MEI</option><option>ATA</option></select></label>
+            <label>Idade<input id="new-player-age" type="number" min="16" max="45" value="20"></label>
+            <label>Overall<input id="new-player-ovr" type="number" min="40" max="99" value="65"></label>
+          </div>
+          <div class="form-actions"><button id="cancel-player" class="secondary-btn">Cancelar</button><button id="save-player" class="primary-btn">Adicionar atleta</button></div>
+        </div>
+      </section>
+
+      <section id="tab-tactics" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">PLANO DE JOGO</p><h2>Táticas</h2></div></div>
+        <div class="panel">
+          <label for="formation-select">Formação</label>
+          <select id="formation-select"><option value="4-3-3">4-3-3 ofensivo</option><option value="4-4-2">4-4-2 equilibrado</option><option value="4-2-3-1">4-2-3-1</option><option value="3-5-2">3-5-2</option><option value="5-3-2">5-3-2 defensivo</option></select>
+          <label for="mentality-select">Mentalidade</label>
+          <select id="mentality-select"><option value="balanced">Equilibrada</option><option value="attacking">Ofensiva</option><option value="defensive">Defensiva</option></select>
+          <label for="tempo-select">Estilo de jogo</label>
+          <select id="tempo-select"><option value="possession">Posse de bola</option><option value="counter">Contra-ataque</option><option value="pressing">Pressão alta</option></select>
+          <div class="pitch"><div class="pitch-line"></div><div class="pitch-circle"></div><div id="formation-dots" class="formation-dots"></div></div>
+          <p class="muted tiny">As escolhas táticas influenciam a força da equipe durante a simulação textual.</p>
+          <button id="save-tactics" class="primary-btn">SALVAR TÁTICAS</button>
+        </div>
+      </section>
+
+      <section id="tab-market" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">JANELA DE TRANSFERÊNCIAS</p><h2>Mercado</h2></div></div>
+        <div class="panel"><p class="muted">Contrate atletas para reforçar seu elenco. Os nomes abaixo são jogadores fictícios de demonstração, não uma base real de atletas.</p><div id="market-list" class="player-list"></div></div>
+      </section>
+
+      <section id="tab-league" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">PONTOS CORRIDOS</p><h2>Classificação</h2></div><span class="status-chip">SÉRIE A 2026</span></div>
+        <div class="panel table-wrap"><table><thead><tr><th>#</th><th>Clube</th><th>Pts</th><th>J</th><th>V</th><th>SG</th></tr></thead><tbody id="standings-body"></tbody></table></div>
+        <p class="tiny muted">Tabela atualizada após cada partida simulada na sua carreira.</p>
+      </section>
+
+      <section id="tab-calendar" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">TEMPORADA</p><h2>Calendário</h2></div></div>
+        <div class="panel"><div id="calendar-list" class="calendar-list"></div></div>
+      </section>
+
+      <div id="match-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card"><button id="close-match" class="close-btn" aria-label="Fechar">×</button><p class="eyebrow">RELATÓRIO DA PARTIDA</p><h2 id="match-score">0 × 0</h2><h3 id="match-title">Resultado</h3><div id="match-events" class="match-events"></div><button id="match-ok" class="primary-btn">CONTINUAR</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>MANAGER COMMANDER</span><span>FEITO PARA JOGAR NO CELULAR</span></footer>
+  <script src="app.js"></script>
 </body>
 </html>
