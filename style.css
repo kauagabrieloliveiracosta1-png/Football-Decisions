@@ -5,3 +5,50 @@
 
 .club-editor{padding:20px}.club-logo-preview-wrap{display:flex;align-items:center;gap:14px;padding:5px 0 20px}.club-logo-preview-wrap h3{font:700 23px 'Barlow Condensed';margin:0 0 4px}.club-logo-preview{width:88px;height:88px;flex-shrink:0;border-radius:17px;background:linear-gradient(145deg,#1688ff,#073b7d);display:grid;place-items:center;overflow:hidden;font:800 30px 'Barlow Condensed';color:white;border:1px solid #3b6b9b}.club-logo-preview img{width:100%;height:100%;object-fit:contain;background:#fff}.editor-label{display:block;color:#b9c9dc;font-size:12px;font-weight:700;margin:0 0 9px}.logo-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:8px}.logo-actions .primary-btn{padding:11px 8px;font-size:10px}.logo-actions .secondary-btn{padding:11px 8px}.editor-note{margin-top:14px;padding:11px 12px;border-radius:10px;background:#0a1929;border:1px solid #203b56;color:#91a9c1;font-size:10px;line-height:1.6}
 @media(max-width:420px){.logo-actions{grid-template-columns:1fr}.club-logo-preview{width:76px;height:76px}}
+
+
+/* Menus principais e navegação lateral da carreira */
+.main-menu{min-height:calc(100vh - 160px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;position:relative;padding:30px 3%}
+.menu-hero{padding:24px 0}
+.menu-emblem{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#2ca2ff,#06458f);font:800 36px 'Barlow Condensed';box-shadow:0 15px 45px #087bff44;margin-bottom:28px;border:1px solid #65baff55}
+.menu-hero h1{font:800 clamp(58px,9vw,100px)/.82 'Barlow Condensed';letter-spacing:-2px;margin:10px 0 20px}
+.menu-hero h1 span{color:var(--blue)}
+.menu-hero>p:last-child{font-size:13px;letter-spacing:.4px}
+.main-menu-actions{background:linear-gradient(145deg,#10243a,#0b192a);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 55px #0004}
+.menu-action{display:block;margin:0 0 12px;text-align:left;min-height:52px}
+.menu-action span{float:right;font-size:20px;line-height:12px}
+.main-menu-actions .secondary-btn{width:100%;text-align:left;min-height:48px}
+.menu-link,.back-link{border:0;background:none;color:#8fcaff;padding:12px 0 0;font-size:12px;font-weight:700}
+.about-panel{margin-top:12px;padding:12px;border-radius:10px;background:#091827;border:1px solid #203b56;color:var(--muted);font-size:11px;line-height:1.6}
+.menu-version{position:absolute;bottom:5px;left:3%;font-size:9px;letter-spacing:1.5px;color:#58728e}
+.start-screen .back-link{display:block;margin:0 0 18px;padding:0}
+.career-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+.career-sidebar{position:sticky;top:84px;min-height:calc(100vh - 112px);display:flex;flex-direction:column;padding:13px 10px;background:linear-gradient(180deg,#0d2034,#091727);border:1px solid #203750;border-radius:15px}
+.sidebar-label{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#6886a4;padding:8px 10px 14px}
+.career-sidebar .tabs{display:flex;flex-direction:column;gap:5px;padding:0;overflow:visible}
+.career-sidebar .tab{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px 10px;border:1px solid transparent;background:transparent;color:#a7bbd0;border-radius:9px;font-size:11px}
+.career-sidebar .tab:hover{background:#122a43}
+.career-sidebar .tab.active{background:linear-gradient(100deg,#126dcc,#0d4e91);border-color:#258ef0;color:#fff;box-shadow:0 5px 15px #087bff22}
+.nav-icon{width:20px;text-align:center;font-size:17px;color:#7ebeff;flex-shrink:0}
+.career-sidebar .tab.active .nav-icon{color:#fff}
+.sidebar-bottom{margin-top:auto;padding:12px 8px 4px;border-top:1px solid #203750}
+.sidebar-season{font-size:9px;letter-spacing:1.3px;color:#718ba5;margin-bottom:12px}
+.sidebar-exit{border:0;background:none;color:#8fb4d8;font-size:11px;padding:5px 0;text-align:left}
+.career-content{min-width:0}
+.career-content>.tab-panel:first-child{margin-top:0}
+.club-crest img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:12px}
+@media(max-width:700px){
+ .main-menu{min-height:calc(100vh - 140px);grid-template-columns:1fr;gap:15px;align-content:center;padding:20px 2% 35px}
+ .menu-hero{padding:0}
+ .menu-emblem{width:58px;height:58px;border-radius:17px;font-size:28px;margin-bottom:16px}
+ .menu-hero h1{font-size:65px}
+ .main-menu-actions{padding:17px}
+ .menu-version{left:2%;bottom:0}
+ .career-layout{grid-template-columns:1fr;gap:12px}
+ .career-sidebar{position:sticky;top:68px;z-index:4;min-height:0;padding:7px;background:#0a1929ed;backdrop-filter:blur(12px)}
+ .sidebar-label,.sidebar-bottom{display:none}
+ .career-sidebar .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .career-sidebar .tab{flex-direction:column;justify-content:center;gap:3px;padding:8px 3px;font-size:9px;min-height:54px;text-align:center}
+ .nav-icon{font-size:16px;width:auto}
+ .career-content>.tab-panel:first-child{margin-top:0}
+}

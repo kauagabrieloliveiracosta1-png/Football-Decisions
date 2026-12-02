@@ -11,14 +11,19 @@ const MARKET_NAMES = ["André Carvalho","Nicolas Freitas","Eduardo Pires","Renan
 let state = null;
 const $ = id => document.getElementById(id);
 const fmt = n => String(n);
-function save(){localStorage.setItem("mc-career",JSON.stringify(state));$("save-indicator").textContent="● Salvo";}
+function save(){localStorage.setItem("mc-career",JSON.stringify(state));$("save-indicator").textContent="● Salvo";$("save-indicator").classList.remove("hidden");}
 function load(){try{return JSON.parse(localStorage.getItem("mc-career"));}catch(e){return null;}}
 function seededSquad(){return DEMO_NAMES.map((name,i)=>({id:"d"+i,name,position:POSITIONS[i%POSITIONS.length],age:19+(i%13),ovr:58+((i*7)%20),demo:true}));}
 function init(){
   $("club-select").innerHTML=CLUBS.map(c=>`<option value="${c.id}">${c.name} (${c.state})</option>`).join("");
-  const old=load(); if(old){$("continue-career").classList.remove("hidden");}
+  const old=load(); if(old){$("continue-career").classList.remove("hidden");$("main-continue").classList.remove("hidden");}
+  $("new-career").onclick=()=>{$("main-menu").classList.add("hidden");$("start-screen").classList.remove("hidden");};
+  $("main-continue").onclick=()=>{state=load();if(state)showGame();};
+  $("open-about").onclick=()=>$("about-panel").classList.toggle("hidden");
+  $("back-main-menu").onclick=()=>$("start-screen").classList.add("hidden")||$("main-menu").classList.remove("hidden");
+  $("back-to-main").onclick=returnToMainMenu;
   $("start-career").onclick=startCareer;
-  $("continue-career").onclick=()=>{state=old;showGame();};
+  $("continue-career").onclick=()=>{state=load();if(state)showGame();};
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
   $("play-match").onclick=playMatch;
   $("add-player-open").onclick=()=>$("player-form").classList.toggle("hidden");
@@ -40,14 +45,21 @@ function startCareer(){
   save();showGame();
 }
 function showGame(){
-  $("start-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");
+  $("save-indicator").classList.remove("hidden");
+  $("main-menu").classList.add("hidden");$("start-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");
   const club=CLUBS[state.clubId];$("club-name").textContent=club.name;$("coach-label").textContent="Treinador: "+state.coach;
   renderClubIdentity();
   $("round-number").textContent=Math.min(state.round,38)+"/38";
   $("formation-select").value=state.formation;$("mentality-select").value=state.mentality;$("tempo-select").value=state.tempo;
   renderAll();switchTab("overview");
 }
-function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));$("tab-"+tab).classList.remove("hidden");}
+function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));$("tab-"+tab).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function returnToMainMenu(){
+  $("game-screen").classList.add("hidden");
+  $("main-menu").classList.remove("hidden");
+  $("save-indicator").classList.add("hidden");
+  $("main-continue").classList.toggle("hidden",!load());
+}
 function renderAll(){renderSquad();renderMarket();renderStandings();renderCalendar();renderOverview();drawFormation();renderClubIdentity();}
 function renderClubIdentity(){
  const club=CLUBS[state.clubId];

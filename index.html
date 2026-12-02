@@ -11,17 +11,34 @@
   <header class="topbar">
     <div class="brand-mark">MC</div>
     <div class="brand-copy"><strong>MANAGER COMMANDER</strong><small>BRASILEIRÃO • EDIÇÃO 2026</small></div>
-    <button id="save-indicator" class="save-pill" aria-label="Estado do salvamento">● Salvo</button>
+    <button id="save-indicator" class="save-pill hidden" aria-label="Estado do salvamento">● Salvo</button>
   </header>
 
   <main id="app">
-    <section id="start-screen" class="start-screen">
+    <section id="main-menu" class="main-menu">
+      <div class="menu-hero">
+        <div class="menu-emblem">MC</div>
+        <p class="eyebrow">FOOTBALL MANAGEMENT</p>
+        <h1>MANAGER<br><span>COMMANDER</span></h1>
+        <p class="muted">Sua visão. Suas decisões. Seu clube.</p>
+      </div>
+      <div class="main-menu-actions">
+        <button id="new-career" class="primary-btn menu-action">NOVA CARREIRA <span>→</span></button>
+        <button id="main-continue" class="secondary-btn menu-action hidden">CONTINUAR CARREIRA</button>
+        <button id="open-about" class="menu-link">Sobre o jogo</button>
+        <div id="about-panel" class="about-panel hidden">Manager Commander — primeira versão de gerenciamento com o Brasileirão Série A 2026. Os atletas demonstrativos são fictícios e podem ser editados.</div>
+      </div>
+      <div class="menu-version">VERSÃO 1.0 • BRASILEIRÃO 2026</div>
+    </section>
+
+    <section id="start-screen" class="start-screen hidden">
       <div class="hero">
         <p class="eyebrow">SUA CARREIRA COMEÇA AQUI</p>
         <h1>Comande o<br><span>seu destino.</span></h1>
         <p class="muted">Assuma qualquer clube da Série A do Brasileirão e construa sua história como treinador.</p>
       </div>
       <div class="setup-card">
+        <button id="back-main-menu" class="back-link">← VOLTAR AO MENU</button>
         <label for="coach-name">Nome do treinador</label>
         <input id="coach-name" maxlength="28" placeholder="Ex.: Kauã Gabriel" value="">
         <label for="club-select">Escolha seu clube</label>
@@ -39,16 +56,24 @@
         <div class="round-box"><small>RODADA</small><strong id="round-number">1/38</strong></div>
       </div>
 
-      <nav class="tabs" aria-label="Menu do jogo">
-        <button class="tab active" data-tab="overview">Início</button>
-        <button class="tab" data-tab="squad">Elenco</button>
-        <button class="tab" data-tab="tactics">Tática</button>
-        <button class="tab" data-tab="market">Mercado</button>
-        <button class="tab" data-tab="league">Tabela</button>
-        <button class="tab" data-tab="calendar">Calendário</button>
-        <button class="tab" data-tab="club">Meu clube</button>
-      </nav>
-
+      <div class="career-layout">
+        <aside class="career-sidebar">
+          <div class="sidebar-label">MENU DA CARREIRA</div>
+          <nav class="tabs" aria-label="Menu da carreira">
+            <button class="tab active" data-tab="overview"><span class="nav-icon">⌂</span><span>Visão geral</span></button>
+            <button class="tab" data-tab="squad"><span class="nav-icon">♟</span><span>Elenco</span></button>
+            <button class="tab" data-tab="tactics"><span class="nav-icon">⚙</span><span>Táticas</span></button>
+            <button class="tab" data-tab="market"><span class="nav-icon">⇄</span><span>Mercado</span></button>
+            <button class="tab" data-tab="league"><span class="nav-icon">▤</span><span>Classificação</span></button>
+            <button class="tab" data-tab="calendar"><span class="nav-icon">▦</span><span>Calendário</span></button>
+            <button class="tab" data-tab="club"><span class="nav-icon">♜</span><span>Meu clube</span></button>
+          </nav>
+          <div class="sidebar-bottom">
+            <div class="sidebar-season">TEMPORADA 2026</div>
+            <button id="back-to-main" class="sidebar-exit">↩ Menu principal</button>
+          </div>
+        </aside>
+        <div class="career-content">
       <section id="tab-overview" class="tab-panel">
         <div class="section-title"><div><p class="eyebrow">CENTRAL DO TREINADOR</p><h2>Painel geral</h2></div><span class="status-chip">CARREIRA ATIVA</span></div>
         <div class="stat-grid">
@@ -132,6 +157,9 @@
           <div class="editor-note">Dica: prefira uma imagem PNG quadrada e com fundo transparente. A imagem escolhida fica salva nesta carreira e neste navegador.</div>
         </div>
       </section>
+
+        </div>
+      </div>
 
       <div id="match-modal" class="modal hidden" role="dialog" aria-modal="true">
         <div class="modal-card"><button id="close-match" class="close-btn" aria-label="Fechar">×</button><p class="eyebrow">RELATÓRIO DA PARTIDA</p><h2 id="match-score">0 × 0</h2><h3 id="match-title">Resultado</h3><div id="match-events" class="match-events"></div><button id="match-ok" class="primary-btn">CONTINUAR</button></div>
