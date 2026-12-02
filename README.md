@@ -22,6 +22,7 @@ Jogo de gerenciamento de futebol para navegador, com interface adaptada para cel
 - Simulação textual de partidas.
 - Classificação atualizada após os jogos simulados.
 - Calendário de 38 rodadas.
+- Página **Meu clube** para personalizar a logo: pesquisa de imagens no Google com a consulta automática `logo png [nome do clube]` ou escolha de imagem na galeria do dispositivo.
 - Layout mobile-first em azul, preto e branco.
 
 ## Importante sobre os dados
@@ -32,7 +33,7 @@ Os jogadores que aparecem automaticamente nesta primeira versão são **fictíci
 
 ## Limitações desta primeira versão
 
-- A carreira fica salva no navegador/dispositivo em que foi criada; não há sincronização em nuvem.
+- A carreira e a logo personalizada ficam salvas no navegador/dispositivo em que foram criadas; não há sincronização em nuvem.
 - O calendário e os placares são simulados para a carreira, não são resultados oficiais reais.
 - A primeira versão inclui somente a Série A do Brasileirão.
 - Não há ainda logos oficiais, imagens ou escudos licenciados.

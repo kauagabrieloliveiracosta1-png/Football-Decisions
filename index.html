@@ -46,6 +46,7 @@
         <button class="tab" data-tab="market">Mercado</button>
         <button class="tab" data-tab="league">Tabela</button>
         <button class="tab" data-tab="calendar">Calendário</button>
+        <button class="tab" data-tab="club">Meu clube</button>
       </nav>
 
       <section id="tab-overview" class="tab-panel">
@@ -108,6 +109,28 @@
       <section id="tab-calendar" class="tab-panel hidden">
         <div class="section-title"><div><p class="eyebrow">TEMPORADA</p><h2>Calendário</h2></div></div>
         <div class="panel"><div id="calendar-list" class="calendar-list"></div></div>
+      </section>
+
+      <section id="tab-club" class="tab-panel hidden">
+        <div class="section-title"><div><p class="eyebrow">IDENTIDADE DO TIME</p><h2>Editar dados do clube</h2></div></div>
+        <div class="panel club-editor">
+          <div class="club-logo-preview-wrap">
+            <div id="club-logo-preview" class="club-logo-preview">MC</div>
+            <div>
+              <h3 id="club-editor-name">Meu clube</h3>
+              <p class="muted tiny">Personalize a identidade visual do seu clube.</p>
+            </div>
+          </div>
+          <label class="editor-label">Logo do clube</label>
+          <div class="logo-actions">
+            <button id="search-club-logo" class="secondary-btn">⌕ Pesquisar na web</button>
+            <button id="choose-club-logo" class="primary-btn">Escolher na galeria</button>
+          </div>
+          <input id="club-logo-file" class="hidden" type="file" accept="image/*">
+          <p class="tiny muted">Na pesquisa, o Google será aberto com “logo png [nome do clube]”. Na galeria, escolha uma imagem salva no seu dispositivo.</p>
+          <button id="remove-club-logo" class="text-btn">Remover logo personalizada</button>
+          <div class="editor-note">Dica: prefira uma imagem PNG quadrada e com fundo transparente. A imagem escolhida fica salva nesta carreira e neste navegador.</div>
+        </div>
       </section>
 
       <div id="match-modal" class="modal hidden" role="dialog" aria-modal="true">

@@ -27,6 +27,10 @@ function init(){
   $("save-tactics").onclick=saveTactics;
   $("formation-select").onchange=drawFormation;
   $("close-match").onclick=closeMatch;$("match-ok").onclick=closeMatch;
+  $("search-club-logo").onclick=searchClubLogo;
+  $("choose-club-logo").onclick=()=>$("club-logo-file").click();
+  $("club-logo-file").onchange=handleClubLogo;
+  $("remove-club-logo").onclick=removeClubLogo;
   $("coach-name").value="";
 }
 function startCareer(){
@@ -37,13 +41,57 @@ function startCareer(){
 }
 function showGame(){
   $("start-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");
-  const club=CLUBS[state.clubId];$("club-crest").textContent=club.short;$("club-name").textContent=club.name;$("coach-label").textContent="Treinador: "+state.coach;
+  const club=CLUBS[state.clubId];$("club-name").textContent=club.name;$("coach-label").textContent="Treinador: "+state.coach;
+  renderClubIdentity();
   $("round-number").textContent=Math.min(state.round,38)+"/38";
   $("formation-select").value=state.formation;$("mentality-select").value=state.mentality;$("tempo-select").value=state.tempo;
   renderAll();switchTab("overview");
 }
 function switchTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));$("tab-"+tab).classList.remove("hidden");}
-function renderAll(){renderSquad();renderMarket();renderStandings();renderCalendar();renderOverview();drawFormation();}
+function renderAll(){renderSquad();renderMarket();renderStandings();renderCalendar();renderOverview();drawFormation();renderClubIdentity();}
+function renderClubIdentity(){
+ const club=CLUBS[state.clubId];
+ const logo=state.clubLogo||"";
+ $("club-editor-name").textContent=club.name;
+ $("club-crest").innerHTML=logo?`<img src="${logo}" alt="Logo de ${esc(club.name)}">`:esc(club.short);
+ $("club-logo-preview").innerHTML=logo?`<img src="${logo}" alt="Logo de ${esc(club.name)}">`:esc(club.short);
+}
+function searchClubLogo(){
+ const club=CLUBS[state.clubId];
+ const query=`logo png ${club.name}`;
+ window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(query),"_blank","noopener");
+}
+function handleClubLogo(event){
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Escolha um arquivo de imagem.");event.target.value="";return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+     const canvas=document.createElement("canvas");
+     const max=512,scale=Math.min(1,max/Math.max(img.width,img.height));
+     canvas.width=Math.max(1,Math.round(img.width*scale));
+     canvas.height=Math.max(1,Math.round(img.height*scale));
+     const ctx=canvas.getContext("2d");
+     ctx.clearRect(0,0,canvas.width,canvas.height);
+     ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     state.clubLogo=canvas.toDataURL("image/png");
+     try{save();renderClubIdentity();alert("Logo do clube atualizada!");}
+     catch(error){state.clubLogo="";alert("Não foi possível salvar esta imagem. Tente uma imagem menor.");}
+     event.target.value="";
+   };
+   img.onerror=()=>{alert("Não foi possível abrir essa imagem.");event.target.value="";};
+   img.src=reader.result;
+ };
+ reader.onerror=()=>alert("Falha ao ler a imagem selecionada.");
+ reader.readAsDataURL(file);
+}
+function removeClubLogo(){
+ state.clubLogo="";
+ save();
+ renderClubIdentity();
+}
 function renderOverview(){
  const t=state.table.find(x=>x.id===state.clubId);const sorted=[...state.table].sort((a,b)=>b.pts-a.pts||(b.gp-b.gc)-(a.gp-a.gc)||b.v-a.v);$("position-stat").textContent=(sorted.findIndex(x=>x.id===state.clubId)+1)+"º";$("points-stat").textContent=t.pts;$("wins-stat").textContent=t.v;
  const opp=CLUBS[(state.clubId+state.round*7)%20];$("next-opponent").textContent=opp.name;$("next-match-meta").textContent=`Rodada ${state.round} • ${state.round%2===0?"Fora de casa":"Em casa"} • Brasileirão Série A`;
